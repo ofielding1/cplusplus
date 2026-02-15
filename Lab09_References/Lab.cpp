@@ -67,6 +67,9 @@
 // Return type: void
 // Parameter: int& value
 // Write the ENTIRE function below:
+void tripleValue(int& value) {
+    value *= 3;
+}
 
 
 // ============================================================
@@ -96,6 +99,11 @@
 // Return type: void
 // Parameters: int& a, int& b
 // Write the ENTIRE function below:
+void swapValues(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
 
 
 // ============================================================
@@ -129,6 +137,15 @@
 // Return type: void
 // Parameters: int& value, int min, int max
 // Write the ENTIRE function below:
+void clampValue(int& value, int min, int max) {
+    if(value > max) {
+        value = max;
+    }
+    if(value < min){
+        value = min;
+    }
+}
+
 
 
 // ============================================================
@@ -172,7 +189,14 @@
 // Return type: bool
 // Parameters: int total, int divisor, int& quotient, int& remainder
 // Write the ENTIRE function below:
-
+bool splitIntoParts(int total, int divisor, int& quotient, int& remainder) {
+    if(divisor == 0) {
+        return false;
+    }
+    quotient = total / divisor;
+    remainder = total % divisor;
+    return true;
+}
 
 // ============================================================
 // TODO 5: findLargest
@@ -212,6 +236,18 @@
 // Return type: int&
 // Parameter: std::vector<int>& vec
 // Write the ENTIRE function below:
+int& findLargest(std::vector<int>& vec){
+    int largest = vec.at(0);
+    size_t largestIdx = 0;
+    for(size_t i = 0; i < vec.size(); i++){
+        if(vec.at(i) > largest){
+            largest = vec.at(i);
+            largestIdx = i;
+        }
+    }
+    return vec.at(largestIdx);
+
+}
 
 
 // ============================================================
@@ -248,7 +284,19 @@
 // Return type: void
 // Parameter: std::vector<double>& vec
 // Write the ENTIRE function below:
+void normalizeToSum(std::vector<double>& vec){
+    double totalSum = 0;
+    for(double i : vec) {
+        totalSum += i;
+    }
+    if(totalSum == 0) {
+        return;
+    }
+    for(double& i : vec) {
+        i = i / totalSum;
+    }
 
+}
 
 // ================================================================
 // Main function - Test your implementations
