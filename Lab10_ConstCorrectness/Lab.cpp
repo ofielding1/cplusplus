@@ -66,6 +66,13 @@
 // Return type: int
 // Parameter: const std::vector<int>& vec
 // Write the ENTIRE function below:
+int sumVector(const std::vector<int>& vec) {
+    int sum = 0;
+    for(int num : vec) { 
+        sum+=num;
+    }
+    return sum;
+}
 
 
 // ============================================================
@@ -101,6 +108,14 @@
 // Return type: const int*
 // Parameters: const int* arr, int size, int target
 // Write the ENTIRE function below:
+const int* findElement(const int* arr, int size, int target) {
+    for(int i = 0; i < size; i++){
+        if(*(arr + i) == target){
+            return arr + i;
+        }
+    }
+    return nullptr;
+}
 
 
 // ============================================================
@@ -124,7 +139,15 @@
 // Return type: int
 // Parameters: const std::vector<int>& vec, int target
 // Write the ENTIRE function below:
-
+int countMatches(const std::vector<int>& vec, int target) {
+    int count = 0;
+    for(int num : vec) {
+        if(num == target) {
+            count++;
+        }
+    }
+    return count;
+}
 
 // ============================================================
 // TODO 4: maxElement
@@ -151,6 +174,17 @@
 // Return type: const int*
 // Parameters: const int* arr, int size
 // Write the ENTIRE function below:
+const int* maxElement(const int* arr, int size) {
+    if(size == 0) return nullptr;
+    const int* max = arr;
+    for(int i = 0; i < size; i++) {
+        if(*(max) < *(arr + i)){
+            max = arr + i;
+        }
+    }
+    return max;
+
+}
 
 
 // ============================================================
@@ -183,6 +217,15 @@
 // Return type: bool
 // Parameters: const int* a, const int* b, int size
 // Write the ENTIRE function below:
+bool compareArrays(const int* a, const int* b, int size) {
+    if(size == 0) return true;
+    for(int i = 0; i < size; i++) { 
+        if(*(a + i) != *(b + i)){
+            return false;
+        }
+    }
+    return true;
+}
 
 
 // ============================================================
@@ -212,6 +255,19 @@
 // Return type: std::string
 // Parameter: const std::vector<int>& vec
 // Write the ENTIRE function below:
+std::string vectorToString(const std::vector<int>& vec){
+    if(vec.size() == 0) return "{}";
+    std::string retStr;
+    retStr.push_back('{');
+    for(int num : vec){
+        retStr += std::to_string(num);
+        retStr += ", ";
+    }
+    retStr.pop_back();
+    retStr.pop_back();
+    retStr.push_back('}');
+    return retStr;
+}
 
 
 // ================================================================
