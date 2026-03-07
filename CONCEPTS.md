@@ -56,13 +56,14 @@ This document complements your hands-on labs and Bjarne Stroustrup's "The C++ Pr
 **Goal**: Reinforce weak areas identified in Project 1 before moving to pointers
 
 ### Phase 2: Memory & Pointers (Labs 6-12) ⭐⭐ Medium - CURRENT
-- Lab 6: Introduction to Pointers (*, &, nullptr basics)
-- Lab 7: Pointers & Arrays (array decay, pointer arithmetic)
-- Lab 8: Dynamic Memory (new/delete, heap allocation)
-- Lab 9: References (aliases, pass-by-reference)
+- ✅ Lab 6: Introduction to Pointers (*, &, nullptr basics)
+- ✅ Lab 7: Pointers & Arrays (array decay, pointer arithmetic)
+- ✅ Lab 8: Dynamic Memory (new/delete, heap allocation)
+- ✅ Lab 9: References (aliases, pass-by-reference)
 - Lab 10: Const Correctness (const&, pointer-to-const)
-- Lab 11: Memory Debugging
-- Lab 12: Smart Pointers Intro
+- Lab 11: Memory Debugging (safe patterns, bounds checking)
+- Lab 12: Smart Pointers Intro (unique_ptr, shared_ptr)
+- Project 2: Memory Manager (DynamicArray - mini std::vector)
 
 **Goal**: Master C++'s memory model - this is the biggest difference from Java!
 

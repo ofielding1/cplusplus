@@ -91,13 +91,14 @@ ect.
 - ✅ Lab5a: Integration - All concepts combined
 
 ### Phase 2: Memory & Pointers (Labs 6-12) - CURRENT
-6. **Lab 6: Introduction to Pointers** - *, &, nullptr basics ← START HERE
-7. Lab 7: Pointers & Arrays - array decay, pointer arithmetic
-8. Lab 8: Dynamic Memory (new/delete) - heap allocation
-9. Lab 9: References - aliases, pass-by-reference
+6. ✅ Lab 6: Introduction to Pointers - *, &, nullptr basics
+7. ✅ Lab 7: Pointers & Arrays - array decay, pointer arithmetic
+8. ✅ Lab 8: Dynamic Memory (new/delete) - heap allocation
+9. ✅ Lab 9: References - aliases, pass-by-reference
 10. Lab 10: Const Correctness - const&, pointer-to-const
-11. Lab 11: Memory Debugging
-12. Lab 12: Smart Pointers Intro
+11. Lab 11: Memory Debugging - safe patterns, bounds checking
+12. Lab 12: Smart Pointers Intro - unique_ptr, shared_ptr
+- Project 2: Memory Manager - DynamicArray (mini std::vector)
 
 ### Phase 3: OOP in C++ (Labs 13-18)
 13. Lab 13: Classes & Objects
