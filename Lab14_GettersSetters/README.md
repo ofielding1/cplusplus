@@ -6,7 +6,7 @@
 
 ## Overview
 
-The WGU rubric says: *"All external access to any instance variables of the Student class must be done using accessor and mutator functions."* This lab drills that exact pattern.
+In well-designed C++ classes, all external access to instance variables should be done using accessor and mutator functions. This lab drills that exact pattern.
 
 ---
 
@@ -76,7 +76,7 @@ Key difference: C++ getters use `const` — the compiler enforces read-only acce
 
 ## The print() Function
 
-The WGU rubric requires a `print()` method with tab-separated output:
+Classes often include a `print()` method with tab-separated output:
 
 ```
 A1	First Name: John	Last Name: Smith	Age: 20
@@ -98,7 +98,7 @@ void print() const {
 
 ## Arrays as Member Variables
 
-The WGU Student has `int daysInCourse[3]` — a fixed-size array member:
+A class might have `int scores[3]` — a fixed-size array member:
 
 ```cpp
 class GradeBook {
