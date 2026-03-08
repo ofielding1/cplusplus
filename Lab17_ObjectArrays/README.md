@@ -1,8 +1,8 @@
 # Lab 17: Object Arrays & the Roster Pattern
 
-## Phase 3: Object-Oriented Programming | CAPSTONE PREP
+## Phase 3: Object-Oriented Programming
 
-**This is your final lab before the WGU capstone project.** The `Roster` class you build here is essentially the same class you will build for C867. Master this, and the capstone will feel like a review.
+**This is the final lab in Phase 3.** The `Roster` class combines everything you've learned: classes, pointers, dynamic memory, and arrays of object pointers.
 
 ---
 
@@ -132,15 +132,15 @@ You implement the **Roster** class with:
 
 ---
 
-## This IS the WGU Project
+## Taking It Further
 
-The Roster class in this lab maps almost directly to the WGU C867 Roster class. The main differences in the full project:
+The Roster class in this lab demonstrates a common pattern for managing collections of heap-allocated objects. In a larger project, you might also:
 
-- You will split code into separate `.h` and `.cpp` files
-- You will parse student data from comma-separated strings
-- You will have a `main()` that demonstrates all functionality
+- Split code into separate `.h` and `.cpp` files
+- Parse student data from comma-separated strings
+- Have a `main()` that demonstrates all functionality
 
-But the **core logic** -- managing an array of Student pointers with new/delete -- is exactly what you are practicing here.
+The **core logic** -- managing an array of pointers with new/delete -- is exactly what you are practicing here.
 
 ---
 

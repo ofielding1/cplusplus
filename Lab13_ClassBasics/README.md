@@ -128,7 +128,7 @@ public:
 }                       // prints "Destroyed!" (goes out of scope)
 ```
 
-Destructors are where you free resources (memory, files, etc.). You'll use these heavily in the WGU project.
+Destructors are where you free resources (memory, files, etc.). You'll use these heavily in later projects.
 
 ---
 
@@ -171,7 +171,7 @@ double Circle::getArea() const {
 }
 ```
 
-For the WGU project, you'll define methods outside the class in `.cpp` files.
+When splitting code into header/source files, you'll define methods outside the class in `.cpp` files.
 
 ---
 

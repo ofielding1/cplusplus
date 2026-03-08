@@ -141,7 +141,7 @@ void Counter::reset(){
 //   ~BankAccount() is the DESTRUCTOR. Java doesn't have this!
 //   In Java, the garbage collector cleans up. In C++, YOU do it.
 //   For now the destructor can be empty {}, but you'll use them
-//   in the WGU project to delete allocated memory.
+//   in later projects to delete allocated memory.
 //
 // Hint for the destructor:
 //   ~BankAccount() { }  // nothing to clean up yet

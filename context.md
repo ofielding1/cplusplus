@@ -100,13 +100,12 @@ ect.
 12. Lab 12: Smart Pointers Intro - unique_ptr, shared_ptr
 - Project 2: Memory Manager - DynamicArray (mini std::vector)
 
-### Phase 3: OOP in C++ (Labs 13-18)
-13. Lab 13: Classes & Objects
-14. Lab 14: Constructors & Destructors
-15. Lab 15: Rule of Three/Five
-16. Lab 16: Operator Overloading
-17. Lab 17: Inheritance & Polymorphism
-18. Lab 18: Interfaces & Multiple Inheritance
+### Phase 3: OOP in C++ (Labs 13-17)
+13. ✅ Lab 13: Class Basics - classes, constructors, destructors, const methods
+14. ✅ Lab 14: Getters, Setters & Encapsulation - accessors/mutators, validation, print()
+15. Lab 15: Header & Source Files - .h/.cpp split, include guards, multi-file compile
+16. Lab 16: Enums & String Parsing - enum class, CSV parsing, string utilities
+17. Lab 17: Object Arrays & Roster Pattern - Student* arrays, new/delete, memory management
 
 ### Phase 4: STL Containers (Labs 19-23)
 19. Lab 19: std::vector

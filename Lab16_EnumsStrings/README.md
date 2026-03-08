@@ -6,7 +6,7 @@
 
 ## Overview
 
-The WGU project requires two things this lab teaches:
+This lab teaches two important C++ patterns:
 1. An `enum DegreeProgram` with SECURITY, NETWORK, SOFTWARE
 2. Parsing comma-separated strings like `"A1,John,Smith,email,20,30,35,40,SECURITY"`
 
@@ -72,7 +72,7 @@ DegreeProgram stringToDegreeProgram(const std::string& str) {
 
 ## String Parsing
 
-The WGU project gives you strings like:
+Real projects often give you comma-separated strings like:
 ```
 "A1,John,Smith,John1989@gmail.com,20,30,35,40,SECURITY"
 ```
@@ -131,7 +131,7 @@ int age = std::stoi(ageStr);  // age = 20
 
 1. **DegreeProgram enum** — define enum and conversion functions
 2. **String utilities** — countChar, trim, getField
-3. **Student data parser** — parse the WGU-format student strings
+3. **Student data parser** — parse comma-separated student strings
 4. **Email validator** — check for @, ., and no spaces
 
 ---

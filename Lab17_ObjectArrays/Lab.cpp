@@ -1,5 +1,5 @@
 // Lab 17: Object Arrays & the Roster Pattern
-// CAPSTONE PREP - This mirrors the WGU C867 Roster class!
+// Practice managing an array of object pointers with new/delete.
 //
 // You already know: classes, constructors, destructors, pointers, new/delete.
 // Now you combine them all: an array of POINTERS to objects on the heap.
@@ -63,7 +63,7 @@ public:
     }
     DegreeProgram getDegreeProgram() const { return degreeProgram; }
 
-    // Print student info (tab-separated, matches WGU format)
+    // Print student info (tab-separated)
     void print() const {
         std::cout << studentID << "\t"
                   << "First Name: " << firstName << "\t"
@@ -135,7 +135,7 @@ public:
     //   lastIndex++;
     //   classRosterArray[lastIndex] = new Student(id, first, last, ...);
     //
-    // Note: The WGU project uses this EXACT signature.
+    // Note: This signature takes individual fields (not a Student object).
     void add(std::string studentID, std::string firstName, std::string lastName,
              std::string emailAddress, int age, int daysInCourse1, int daysInCourse2,
              int daysInCourse3, DegreeProgram degreeProgram) {

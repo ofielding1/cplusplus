@@ -7,7 +7,7 @@
 // Animal class — DECLARATION (provided for you)
 // ============================================================
 // Study this file! This is the pattern you'll use for Calculator.h
-// and for the WGU project (student.h, roster.h).
+// and for any multi-file C++ project.
 //
 // Notice:
 //   - Include guard (#ifndef / #define / #endif)

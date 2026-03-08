@@ -317,7 +317,7 @@ int main() {
     std::cout << "=============================" << std::endl;
     std::cout << "Tests passed: " << passedTests << " / " << totalTests << std::endl;
     if (passedTests == totalTests) {
-        std::cout << "ALL TESTS PASSED! You're ready for the WGU capstone!" << std::endl;
+        std::cout << "ALL TESTS PASSED!" << std::endl;
     } else {
         std::cout << "Some tests failed. Keep going!" << std::endl;
     }

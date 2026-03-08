@@ -4,7 +4,7 @@
 // ============================================================
 // PROVIDED: DegreeProgram enum
 // ============================================================
-// This is the EXACT enum from the WGU rubric.
+// A common enum pattern in C++ projects.
 enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 
 // ============================================================
@@ -96,7 +96,7 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 //   getField("A1,John,Smith", 2) -> "Smith"
 //   getField("A1,John,Smith", 5) -> "" (out of range)
 //
-// This is the KEY function for parsing WGU student data!
+// This is the KEY function for parsing comma-separated data!
 //
 // Algorithm:
 //   1. Start at position 0
@@ -125,7 +125,7 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 // ============================================================
 // PROVIDED: StudentData struct
 // ============================================================
-// This mirrors the WGU Student class data.
+// A struct to hold parsed student data.
 struct StudentData {
     std::string studentID;
     std::string firstName;
@@ -183,7 +183,7 @@ struct StudentData {
 //   - Contain '.'
 //   - NOT contain ' ' (space)
 //
-// This matches the WGU rubric requirement EXACTLY.
+// A common email validation pattern.
 //
 // Examples:
 //   isValidEmail("john@gmail.com")        -> true
@@ -216,7 +216,7 @@ int main() {
     // std::cout << "Field 1: " << getField(data, 1) << std::endl;
     // std::cout << "Field 2: " << getField(data, 2) << std::endl;
 
-    // Test parseStudent (actual WGU data!)
+    // Test parseStudent
     // std::string studentStr = "A1,John,Smith,John1989@gm ail.com,20,30,35,40,SECURITY";
     // StudentData s = parseStudent(studentStr);
     // std::cout << "ID: " << s.studentID << std::endl;

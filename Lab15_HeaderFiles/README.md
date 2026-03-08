@@ -10,7 +10,7 @@ In Java, one file = one class. In C++, you SPLIT each class into two files:
 - **`.h` (header)** — class declaration (WHAT it can do)
 - **`.cpp` (source)** — class implementation (HOW it does it)
 
-This is exactly how the WGU project is structured: `student.h` / `student.cpp` and `roster.h` / `roster.cpp`.
+This is how real C++ projects are structured — each class gets its own `.h` / `.cpp` pair.
 
 ---
 
@@ -166,13 +166,13 @@ g++ -Wall -Wextra -std=c++17 -o TestRunner.exe TestRunner.cpp Animal.cpp Calcula
 
 ---
 
-## This Is the WGU Pattern
+## Real-World Pattern
 
-Your WGU project uses the exact same structure:
+Professional C++ projects use this exact same structure:
 
-| WGU File | What It Contains |
+| File | What It Contains |
 |----------|-----------------|
-| `degree.h` | `enum DegreeProgram` declaration |
+| `degree.h` | `enum` declarations |
 | `student.h` | `class Student` declaration |
 | `student.cpp` | `Student` method implementations |
 | `roster.h` | `class Roster` declaration |
