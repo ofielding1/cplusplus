@@ -106,7 +106,10 @@ public:
     //       In C++, uninitialized pointers contain GARBAGE values.
     //       You must explicitly set each one to nullptr.
     Roster() {
-        // TODO: Your code here
+        for(int i = 0; i < 5; i++) {
+            classRosterArray[i] = nullptr;
+        }
+        lastIndex = -1;
     }
 
     // ---- Destructor ----
@@ -121,7 +124,12 @@ public:
     //           delete classRosterArray[i];
     //           classRosterArray[i] = nullptr;
     ~Roster() {
-        // TODO: Your code here
+        for(int i = 0; i < 5; i++){
+            if(classRosterArray[i] != nullptr){
+                delete classRosterArray[i];
+                classRosterArray[i] = nullptr;
+            }
+        }
     }
 
     // ---- add() ----
@@ -140,6 +148,8 @@ public:
              std::string emailAddress, int age, int daysInCourse1, int daysInCourse2,
              int daysInCourse3, DegreeProgram degreeProgram) {
         // TODO: Your code here
+        lastIndex++; 
+        classRosterArray[lastIndex] = new Student(studentID, firstName, lastName, emailAddress, age, daysInCourse1, daysInCourse2, daysInCourse3, degreeProgram);
     }
 
     // ---- remove() ----
@@ -159,7 +169,16 @@ public:
     //   delete classRosterArray[i];
     //   classRosterArray[i] = nullptr;
     void remove(std::string studentID) {
-        // TODO: Your code here
+        bool foundStudent = false;
+        for(int i = 0; i < 5; i++) {
+            if(classRosterArray[i] != nullptr &&
+                 classRosterArray[i]->getStudentID() == studentID){
+                    foundStudent = true;
+                    delete classRosterArray[i];
+                    classRosterArray[i] = nullptr;
+            } 
+        }
+        if(!foundStudent) std::cout << "Student with ID " << studentID << " not found.";
     }
 
     // ---- printAll() ----
@@ -170,7 +189,8 @@ public:
     //       if (classRosterArray[i] != nullptr)
     //           classRosterArray[i]->print();
     void printAll() const {
-        // TODO: Your code here
+        for(int i = 0; i < 5; i++)
+            if(classRosterArray[i] != nullptr) classRosterArray[i]->print();
     }
 
     // ---- printAverageDaysInCourse() ----
@@ -183,9 +203,21 @@ public:
     //
     // If student not found, print: "Student with ID [id] not found."
     void printAverageDaysInCourse(std::string studentID) const {
-        // TODO: Your code here
+        bool foundStudent = false;
+        int average = 0;
+        for(int i = 0; i < 5; i++) {
+            if(classRosterArray[i] != nullptr &&
+                 classRosterArray[i]->getStudentID() == studentID){
+                    foundStudent = true;
+                    average = (classRosterArray[i]->getDaysInCourse(0) 
+                            + classRosterArray[i]->getDaysInCourse(1)
+                            + classRosterArray[i]->getDaysInCourse(2)) / 3;
+                 }
+        }
+        if(!foundStudent) std::cout << "Student with ID " << studentID << " not found." << std::endl;
+        if(foundStudent) std::cout << "Student " << studentID << " average days in course: " << average << std::endl;
+        
     }
-
     // ---- printInvalidEmails() ----
     // TODO: Loop through all students. An email is INVALID if:
     //       - It does NOT contain '@'
@@ -197,8 +229,21 @@ public:
     //       email.find('@') == std::string::npos  means no '@' found
     //       email.find(' ') != std::string::npos  means space was found
     void printInvalidEmails() const {
-        // TODO: Your code here
+    size_t findAt;
+    size_t findPeriod;
+    size_t findSpace;
+    for(int i = 0; i < 5; i++) {
+        if(classRosterArray[i] != nullptr) {
+            findAt = classRosterArray[i]->getEmail().find('@');
+            findPeriod = classRosterArray[i]->getEmail().find('.');
+            findSpace = classRosterArray[i]->getEmail().find(' ');
+
+            if(findAt == std::string::npos || findPeriod == std::string::npos || findSpace != std::string::npos) {
+                std::cout << classRosterArray[i]->getEmail() << std::endl;
+            }
+        }
     }
+}
 
     // ---- printByDegreeProgram() ----
     // TODO: Loop through all students. For each non-null student whose
@@ -206,7 +251,11 @@ public:
     //
     // Hint: Use getDegreeProgram() and compare with ==
     void printByDegreeProgram(DegreeProgram degreeProgram) const {
-        // TODO: Your code here
+        for(int i = 0; i < 5; i++) {
+            if(classRosterArray[i] != nullptr && classRosterArray[i]->getDegreeProgram() == degreeProgram) {
+                classRosterArray[i]->print();
+            }
+        }
     }
 
     // ---- getStudentAt() ----
@@ -216,8 +265,10 @@ public:
     //
     // This method is mainly for testing purposes.
     Student* getStudentAt(int index) const {
-        // TODO: Your code here
-        return nullptr;  // placeholder
+        if(index < 0 || index >= 5) {
+            return nullptr;
+        }
+        return classRosterArray[index];
     }
 };
 

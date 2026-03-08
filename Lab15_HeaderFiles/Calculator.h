@@ -26,3 +26,19 @@
 // Hint: Look at Animal.h — same pattern, different class name!
 //
 // Write the ENTIRE header file below (including include guard):
+#ifndef CALCULATOR_h
+#define CALCULATOR_h
+class Calculator{
+    private:
+        double result;
+    public: 
+        Calculator();
+        Calculator(double initial);
+        void add(double value);
+        void subtract(double value);
+        void multiply(double value);
+        void divide(double value);
+        double getResult() const;
+        void clear();
+};
+#endif

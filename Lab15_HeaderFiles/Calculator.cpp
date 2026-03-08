@@ -16,3 +16,31 @@
 //   Calculator::clear()                 — result = 0
 //
 // Write ALL implementations below:
+#include "Calculator.h"
+Calculator::Calculator() {
+    result = 0;
+}
+Calculator::Calculator(double init) {
+    result = init;
+}
+void Calculator::add(double value) {
+    result += value;
+}
+void Calculator::subtract(double value) {
+    result -= value;
+}
+void Calculator::multiply(double value) {
+    result *= value;
+}
+void Calculator::divide(double value) {
+    if(value != 0) {
+        result /= value;
+    }
+}
+
+double Calculator::getResult() const {
+    return result;
+}
+void Calculator::clear() {
+    result = 0;
+}

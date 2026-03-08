@@ -27,8 +27,14 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 // Return type: std::string
 // Parameter: DegreeProgram dp
 // Write the ENTIRE function below:
-
-
+std::string degreeProgramToString(DegreeProgram dp) {
+    switch(dp) {
+        case DegreeProgram::SECURITY: return "SECURITY";
+        case DegreeProgram::NETWORK: return "NETWORK";
+        case DegreeProgram::SOFTWARE: return "SOFTWARE";
+        default: return "UNKNOWN";
+        }
+    }
 // ============================================================
 // TODO 2: stringToDegreeProgram
 // ============================================================
@@ -46,6 +52,11 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 // Return type: DegreeProgram
 // Parameter: const std::string& str
 // Write the ENTIRE function below:
+DegreeProgram stringToDegreeProgram(const std::string& str) {
+    if(str == "SECURITY") return DegreeProgram::SECURITY;
+    else if(str == "NETWORK") return DegreeProgram::NETWORK;
+    else return DegreeProgram::SOFTWARE;
+}
 
 
 // ============================================================
@@ -63,6 +74,15 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 // Return type: int
 // Parameters: const std::string& str, char c
 // Write the ENTIRE function below:
+int countChar(const std::string& str, char c) {
+    int count = 0;
+    for(char i : str) {
+        if(c == i){
+            count++;
+        }
+    }
+    return count;
+}
 
 
 // ============================================================
@@ -83,6 +103,12 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 // Return type: std::string
 // Parameter: const std::string& str
 // Write the ENTIRE function below:
+std::string trim(const std::string& str) {
+    int start = str.find_first_not_of(' ');
+    int end = str.find_last_not_of(' ');
+    if(start == std::string::npos) return "";
+    return str.substr(start, end-start+1);
+}
 
 
 // ============================================================
@@ -107,20 +133,28 @@ enum class DegreeProgram { SECURITY, NETWORK, SOFTWARE };
 //   3. If we run out of commas, the last field goes to end of string
 //
 // Hint:
-//   size_t start = 0;
-//   for (int i = 0; i < fieldIndex; i++) {
-//       size_t comma = str.find(',', start);
-//       if (comma == std::string::npos) return "";  // not enough fields
-//       start = comma + 1;
-//   }
-//   size_t end = str.find(',', start);
-//   if (end == std::string::npos) return str.substr(start);
-//   return str.substr(start, end - start);
 //
 // Return type: std::string
 // Parameters: const std::string& str, int fieldIndex
-// Write the ENTIRE function below:
-
+std::string getField(const std::string& str, int fieldIndex) {
+    size_t startPos = 0; 
+    size_t endPos = 0;
+    for(int i = 0; i <= fieldIndex; i++) {
+        endPos = str.find(',', startPos);
+        if(endPos == std::string::npos && i == fieldIndex){
+            return str.substr(startPos);
+        }
+        if(endPos == std::string::npos && i != fieldIndex) {
+            return "";
+        }
+        if(i == fieldIndex){
+            return str.substr(startPos, endPos - startPos);
+        }
+        startPos = endPos + 1;
+    }
+    return "";
+    
+}
 
 // ============================================================
 // PROVIDED: StudentData struct
@@ -172,9 +206,20 @@ struct StudentData {
 // Return type: StudentData
 // Parameter: const std::string& data
 // Write the ENTIRE function below:
+StudentData parseStudent(const std::string& data) {
+    StudentData s;
+    s.studentID = getField(data, 0);
+    s.firstName = getField(data, 1);
+    s.lastName = getField(data, 2);
+    s.email = getField(data, 3);
+    s.age = std::stoi(getField(data, 4));
+    s.daysInCourse[0] = std::stoi(getField(data,5));
+    s.daysInCourse[1] = std::stoi(getField(data,6));
+    s.daysInCourse[2] = std::stoi(getField(data,7));
+    s.degreeProgram = stringToDegreeProgram(getField(data,8));
+    return s;
+}
 
-
-// ============================================================
 // TODO 7: isValidEmail
 // ============================================================
 // Check if an email address is valid.
@@ -197,6 +242,20 @@ struct StudentData {
 // Return type: bool
 // Parameter: const std::string& email
 // Write the ENTIRE function below:
+bool isValidEmail(const std::string& email){
+    size_t findAt;
+    size_t findPeriod;
+    size_t findSpace;
+    findAt = email.find('@');
+    findPeriod = email.find('.');
+    findSpace = email.find(' ');
+    if(findAt == std::string::npos || findPeriod == std::string::npos || findSpace != std::string::npos) {
+        return false;
+    }
+    return true;
+
+
+}
 
 
 // ================================================================
